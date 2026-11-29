@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f7f8fa;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+
+.auth-grid {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.075) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.auth-orb {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12), transparent 68%);
+}
+
+.form-control {
+  min-height: 42px;
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: white;
+  padding: 0.625rem 0.875rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.form-control:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px #ede9fe;
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+}
+
+.select-control {
+  min-height: 40px;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background-color: white;
+  padding: 0 2rem 0 0.75rem;
+  color: #475569;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.select-control:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px #ede9fe;
+}

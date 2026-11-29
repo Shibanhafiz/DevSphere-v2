@@ -15,3 +15,17 @@ devsphere-storage/
 database/backups/
 *.sql.bak
 *.dump
+
+# Node.js and Next.js
+node_modules/
+.next/
+dist/
+build/
+
+# Runtime output
+*.err
+*.out
+
+# Temporary files
+*.tmp
+*.cache
