@@ -21,11 +21,7 @@ export default function ProfilePage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!user) {
-      setProfile(null);
-      setForm(null);
-      return;
-    }
+    if (!user) return;
     let active = true;
     api.getProfile()
       .then((record) => {

@@ -67,7 +67,7 @@ function useWorkspace() {
   }, [user]);
 
   useEffect(() => {
-    reload();
+    Promise.resolve().then(reload);
   }, [reload]);
 
   return { ...state, reload };
@@ -219,7 +219,7 @@ export function ProjectDetailsPage({ projectId }) {
   }, [projectId, user]);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(load);
   }, [load]);
 
   const project = raw ? toProject(raw, { [raw.id]: issueStats }) : null;

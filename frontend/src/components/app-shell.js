@@ -58,11 +58,7 @@ export default function AppShell({ children }) {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    if (!user) {
-      setProjects([]);
-      setIssueCount(0);
-      return;
-    }
+    if (!user) return;
     let active = true;
     Promise.all([api.listProjects(), api.listIssues()])
       .then(([projectPage, issuePage]) => {
@@ -129,7 +125,7 @@ export default function AppShell({ children }) {
             <Link href="/projects" aria-label="Create or view projects" className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><Plus size={15} /></Link>
           </div>
           <div className="space-y-1">
-            {projects.slice(0, 5).map((project) => (
+            {(user ? projects : []).slice(0, 5).map((project) => (
               <Link key={project.id} href={`/projects/${project.id}`} onClick={() => setSidebarOpen(false)} className="flex h-9 items-center gap-3 rounded-lg px-3 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900">
                 <span className="h-2 w-2 rounded-full bg-violet-500" /><span className="truncate">{project.name}</span>
               </Link>

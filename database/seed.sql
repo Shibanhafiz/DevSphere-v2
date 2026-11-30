@@ -1,12 +1,14 @@
--- DevSphere seed data backed by the real MySQL schema.
--- Run once (safe to re-run) from the repository root:
+-- DevSphere V2 seed data for the dedicated devsphere_v2 database.
+-- FOR MANUAL REVIEW ONLY: this script has not been executed against any database.
+-- Do not run it against the V1 "devsphere" database; it only targets devsphere_v2.
+-- If approved, run from the repository root:
 --   mysql -u <user> -p < database/seed.sql
 -- Create the material files referenced by project_files with:
 --   powershell -File database/create-seed-files.ps1
 -- All seeded accounts use the password: DevSphere2026!
 
-CREATE DATABASE IF NOT EXISTS devsphere CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE devsphere;
+CREATE DATABASE IF NOT EXISTS devsphere_v2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE devsphere_v2;
 
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

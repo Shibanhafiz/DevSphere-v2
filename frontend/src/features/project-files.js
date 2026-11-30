@@ -39,7 +39,7 @@ export default function ProjectFilesPage({ projectId }) {
   }, [projectId, user]);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(load);
   }, [load]);
 
   async function addFile(event) {

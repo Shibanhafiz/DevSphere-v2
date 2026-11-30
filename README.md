@@ -78,31 +78,34 @@ cd DevSphere
 code .
 ```
 
-### Create the database
+### Databases
 
-Create the empty database once; the application creates or migrates its tables at startup:
+V1 (Swing desktop app) and V2 (Spring Boot API + Next.js frontend) use separate databases. Do not point V2 at the existing V1 data.
 
 ```sql
 CREATE DATABASE devsphere CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE devsphere_v2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
+
+V1 creates/migrates its tables at startup. The V2 backend does not run DDL; its schema and optional seed script are in [`database/`](database/) for manual review. The seed script has not been executed and only targets `devsphere_v2`. See [docs/DATABASE.md](docs/DATABASE.md).
 
 ### Configure environment variables
 
-The application reads `DEVSPHERE_DB_URL`, `DEVSPHERE_DB_USER`, and `DEVSPHERE_DB_PASSWORD`. The URL defaults to `jdbc:mysql://localhost:3306/devsphere`. Optional file-storage settings are also supported. Copy `.env.example` as a reference; the application reads operating-system environment variables, not the file automatically.
+The applications read `DEVSPHERE_DB_URL`, `DEVSPHERE_DB_USER`, and `DEVSPHERE_DB_PASSWORD` from the operating-system environment, not from `.env`. The V2 backend defaults to `jdbc:mysql://localhost:3306/devsphere_v2`; V1 defaults to `jdbc:mysql://localhost:3306/devsphere`. Copy `.env.example` as a reference and supply your own credentials at runtime. Never commit real credentials.
 
-PowerShell example:
+V2 PowerShell example (set your own credentials in the session; values are not stored in the repository):
 
 ```powershell
-$env:DEVSPHERE_DB_URL = "jdbc:mysql://localhost:3306/devsphere"
-$env:DEVSPHERE_DB_USER = "your_mysql_user"
-$env:DEVSPHERE_DB_PASSWORD = "your_mysql_password"
+$env:DEVSPHERE_DB_URL = "jdbc:mysql://localhost:3306/devsphere_v2"
+$env:DEVSPHERE_DB_USER = "<your-mysql-user>"
+$env:DEVSPHERE_DB_PASSWORD = "<your-mysql-password>"
 $env:DEVSPHERE_STORAGE_DIR = "devsphere-storage"
 $env:DEVSPHERE_MAX_FILE_SIZE_MB = "25"
+$env:DEVSPHERE_COOKIE_SECURE = "false"
+$env:DEVSPHERE_CORS_ALLOWED_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"
 ```
 
-Never commit real credentials.
-
-### Build and run
+### Build and run V1 (Swing)
 
 ```powershell
 mvn clean package
@@ -112,16 +115,39 @@ java -cp "target/classes;target/dependency/*" com.devsphere.Main
 
 On first launch, register a user, sign in, and use the navigation panel to create projects, add members, manage issues/files, and review contribution data.
 
+### Build and run V2 (Spring Boot API + Next.js frontend)
+
+Terminal 1 — API (defaults to port 8080 and `devsphere_v2`):
+
+```powershell
+Set-Location backend
+mvn spring-boot:run
+```
+
+Terminal 2 — frontend:
+
+```powershell
+Set-Location frontend
+npm install
+Copy-Item .env.example .env.local
+npm run dev
+```
+
+`NEXT_PUBLIC_API_BASE_URL` must be the backend origin only (for example `http://localhost:8080`), without a trailing `/api`. Sign in at `/login` with a database-backed account; registration is available at `/register`. All projects, issues, files, profile, and contribution pages read and write through the REST API. No mock/demo repository remains in the frontend.
+
 ## Project structure
 
 ```text
 DevSphere/
-├── pom.xml
+├── pom.xml                  # V1 Swing build
 ├── README.md
 ├── .env.example
+├── database/                # V2 schema/seed reference scripts (not auto-applied)
+├── backend/                 # V2 Spring Boot REST API
+├── frontend/                # V2 Next.js client
 ├── docs/
 ├── screenshots/
-└── src/
+└── src/                     # V1 Swing application
     ├── main/java/com/devsphere/
     │   ├── Main.java
     │   ├── DatabaseConnection.java
@@ -149,7 +175,21 @@ Package verification:
 mvn clean package
 ```
 
-The automated tests cover authentication, profile, and project service behavior. A live MySQL server and configured environment variables are required for database startup, integration testing, and full manual UI verification. See [docs/DATABASE.md](docs/DATABASE.md).
+The automated V1 tests cover authentication, profile, and project service behavior. A live MySQL server and configured environment variables are required for database startup, integration testing, and full manual UI verification. See [docs/DATABASE.md](docs/DATABASE.md).
+
+V2 verification commands:
+
+```powershell
+# Backend compile (unit tests require a configured test database)
+mvn -q -DskipTests compile
+
+# Frontend static checks
+cd frontend
+npm run lint
+npm run build
+```
+
+End-to-end verification still requires a provisioned `devsphere_v2` schema, a running API, and a database-backed account. No SQL is executed by the build.
 
 ## Future enhancements
 

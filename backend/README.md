@@ -13,7 +13,7 @@ Spring Boot 3.5 / Java 21 REST API for DevSphere. Persistence currently uses par
 Set environment variables in the same PowerShell session that runs Maven:
 
 ```powershell
-$env:DEVSPHERE_DB_URL = 'jdbc:mysql://localhost:3306/devsphere?useSSL=true&serverTimezone=UTC'
+$env:DEVSPHERE_DB_URL = 'jdbc:mysql://localhost:3306/devsphere_v2?useSSL=true&serverTimezone=UTC'
 $env:DEVSPHERE_DB_USER = '<database-user>'
 $env:DEVSPHERE_DB_PASSWORD = '<database-password>'
 $env:DEVSPHERE_STORAGE_DIR = 'devsphere-storage'
@@ -36,13 +36,15 @@ The process can start without DB credentials to allow non-database startup check
 
 ## Frontend connection
 
-Set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8080` in the frontend environment when ready to connect it. `frontend/src/lib/api/client.js` includes session cookies and obtains/sends the CSRF token for writes. The current frontend pages continue to use mock data; this backend does not replace or activate those mock operations.
+The V2 frontend uses this API exclusively; mock repositories have been removed. Set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8080` in `frontend/.env.local` (see `frontend/.env.example`). `frontend/src/lib/api/client.js` includes session cookies and obtains/sends the CSRF token for writes. Register or sign in through `/login` or `/register`; all other pages require an authenticated session.
 
 ## Database and storage safety
 
 - Never enable `spring.jpa.hibernate.ddl-auto=create`, `create-drop`, or `update`; this module does not use JPA.
 - Do not run `DatabaseInitializer` from the Swing application or automatic SQL migrations as part of this backend.
-- Source schema mappings are provisional. Confirm all required tables, profile columns, foreign keys, cascades, enum definitions, and sizes against the live database before connecting.
+- Source schema mappings are provisional. Confirm all required tables, profile columns, foreign keys, cascades, enum definitions, and sizes against the live V2 database before connecting.
+- V2 defaults to `devsphere_v2`. The V1 Swing application continues to use `devsphere`; keep the two databases separate.
+- `database/seed.sql` is an unexecuted, manually reviewed seed script for `devsphere_v2`. It has not been applied and must never be pointed at V1.
 - Uploaded files use generated names under the configured storage root. The root must be private to the application account and backed up according to local operations policy.
 
 ## Tests

@@ -66,6 +66,7 @@ export default function IssuesPage() {
   const [type, setType] = useState("All types");
   const [status, setStatus] = useState("All statuses");
   const [showCreate, setShowCreate] = useState(false);
+  const [selectedProjectId, setSelectedProjectId] = useState("");
   const [notice, setNotice] = useState("");
   const [formError, setFormError] = useState("");
 
@@ -90,7 +91,7 @@ export default function IssuesPage() {
   }, [user]);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(load);
   }, [load]);
 
   const visible = useMemo(() => issues.filter((issue) => {
@@ -232,7 +233,7 @@ export function IssueDetailPage({ issueId }) {
   }, [issueId, user]);
 
   useEffect(() => {
-    load();
+    Promise.resolve().then(load);
   }, [load]);
 
   const assigneeName = members.find((member) => member.username === issue?.assigneeUsername)?.fullName || issue?.assignee;

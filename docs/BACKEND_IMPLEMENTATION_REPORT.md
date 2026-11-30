@@ -75,7 +75,7 @@ From the repository root in PowerShell:
 
 ```powershell
 Set-Location backend
-$env:DEVSPHERE_DB_URL = 'jdbc:mysql://localhost:3306/devsphere?useSSL=true&serverTimezone=UTC'
+$env:DEVSPHERE_DB_URL = 'jdbc:mysql://localhost:3306/devsphere_v2?useSSL=true&serverTimezone=UTC'
 $env:DEVSPHERE_DB_USER = '<database-user>'
 $env:DEVSPHERE_DB_PASSWORD = '<database-password>'
 $env:DEVSPHERE_STORAGE_DIR = 'devsphere-storage'
@@ -84,4 +84,4 @@ $env:DEVSPHERE_COOKIE_SECURE = 'false'
 mvn spring-boot:run
 ```
 
-Use the correct verified database URL and credentials only after live schema review. Additional settings and usage notes are in [backend/README.md](../backend/README.md).
+Use the correct verified database URL and credentials only after live schema review. V2 targets the dedicated `devsphere_v2` database; the V1 `devsphere` database must not be used or overwritten. Additional settings and usage notes are in [backend/README.md](../backend/README.md).

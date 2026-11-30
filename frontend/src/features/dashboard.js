@@ -42,10 +42,7 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!user) {
-      setData(null);
-      return;
-    }
+    if (!user) return;
     let active = true;
     Promise.all([
       api.getProfile(),

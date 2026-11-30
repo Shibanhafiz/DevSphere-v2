@@ -3,7 +3,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api } from "./devsphere-api";
 
-const SessionContext = createContext(null);
+const emptySession = {
+  user: null,
+  loading: true,
+  isAuthenticated: false,
+  login: async () => null,
+  logout: async () => {},
+  refresh: async () => null,
+};
+
+const SessionContext = createContext(emptySession);
 
 export function SessionProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -23,7 +32,7 @@ export function SessionProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    refresh();
+    Promise.resolve().then(refresh);
   }, [refresh]);
 
   const login = useCallback(async (usernameOrEmail, password) => {
@@ -49,7 +58,5 @@ export function SessionProvider({ children }) {
 }
 
 export function useSession() {
-  const session = useContext(SessionContext);
-  if (!session) throw new Error("useSession must be used inside SessionProvider.");
-  return session;
+  return useContext(SessionContext);
 }
