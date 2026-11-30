@@ -1,4 +1,4 @@
-# DevSphere
+# DevSphere-V2
 
 ### Developer collaboration platform — Spring Boot API + Next.js frontend
 
